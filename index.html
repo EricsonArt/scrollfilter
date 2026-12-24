@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ScrollFilter: AI Porn Blocker for Reels, TikTok and Shorts</title>
+<meta name="description" content="ScrollFilter is an AI filter for your feed. It spots adult clips in Reels, TikTok and Shorts and gets you past them. Join the waitlist.">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="canonical" href="https://scrollfilter.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ScrollFilter · Scroll on. Skip the bait.">
+<meta property="og:description" content="An AI filter for your feed. Get in first.">
+<meta property="og:image" content="https://scrollfilter.app/og.png">
+<meta property="og:url" content="https://scrollfilter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0B0B0D; --ink:#F4F4F5; --ink2:#C9C9D1; --muted:#92929C; --line:rgba(255,255,255,.08); --card:#18181C; --soft:rgba(255,255,255,.07);
+  --purple:#8A5CFF; --lilac:#AD92FF; --green:#2EC26F; --coral:#FF6B6B;
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --head:"Montserrat",system-ui,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+svg{display:block}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+
+/* ── Top bar ── */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:12px max(18px,env(safe-area-inset-right)) 12px max(18px,env(safe-area-inset-left));
+  background:rgba(11,11,13,.7);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+  border-bottom:1px solid transparent;transition:border-color .4s}
+.nav.scrolled{border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:800 19px/1 var(--head);letter-spacing:-.02em}
+.brand svg{width:26px;height:26px}
+.lang{display:grid;place-items:center;height:36px;min-width:44px;padding:0 10px;border-radius:999px;font:700 13px/1 var(--body);letter-spacing:.04em;color:var(--muted);transition:color .3s,background .3s}
+.lang:hover{color:var(--ink);background:var(--soft)}
+
+/* ── Hero ── */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:92px 20px 48px}
+.hero::before,.final::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vmax 46vmax at 50% 34%,rgba(138,92,255,.2),transparent 70%)}
+.world{position:relative;width:min(58vw,270px,31svh);aspect-ratio:1;border-radius:30%;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,#101714 0%,#143123 62%,#194630 100%);
+  box-shadow:0 30px 70px -30px rgba(138,92,255,.7),inset 0 0 0 1px rgba(255,255,255,.07);
+  transform:scale(.6);opacity:0;transition:transform 1.1s var(--spring),opacity .6s var(--ease)}
+.ready .world{transform:none;opacity:1}
+.hills{position:absolute;inset:auto 0 0;width:100%;height:42%}
+.cloud{position:absolute;height:12%;aspect-ratio:2.6;background:#2A3531;border-radius:999px;animation:drift 22s linear infinite}
+.cloud::before{content:"";position:absolute;width:52%;height:150%;left:18%;bottom:30%;background:inherit;border-radius:50%}
+.c1{top:14%;left:-30%}.c2{top:30%;left:-30%;height:8%;animation-duration:30s;animation-delay:-14s}
+@keyframes drift{to{transform:translateX(560%)}}
+.guard{position:absolute;inset:6% 4% 4%}
+
+.eyebrow{display:flex;align-items:center;gap:9px;margin-top:28px;font:600 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s var(--ease) infinite}
+.eyebrow svg{width:17px;height:17px;fill:var(--ink)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,194,111,.55)}100%{box-shadow:0 0 0 10px rgba(46,194,111,0)}}
+h1{margin-top:16px;font:800 clamp(40px,10vw,92px)/1 var(--head);letter-spacing:-.035em}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+h1 .w>span{display:inline-block;transform:translateY(115%);transition:transform 1s var(--ease)}
+.ready h1 .w>span{transform:none}
+.sub{margin:18px auto 0;max-width:34ch;font-size:clamp(17px,2.2vw,20px);color:var(--muted);text-wrap:balance}
+.count{margin-top:14px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.count b{color:var(--green)}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.ready .fade{opacity:1;transform:none}
+[hidden]{display:none!important}
+
+/* ── Join block ── */
+.join{width:min(420px,100%);margin:28px auto 0;display:flex;flex-direction:column}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;align-self:center;width:200px;padding:4px;border-radius:999px;background:var(--card)}
+.seg button{position:relative;z-index:1;border:0;background:none;height:36px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:color .3s}
+.seg button[aria-pressed="true"]{color:#111113}
+.seg .thumb{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:36px;border-radius:999px;background:var(--ink);transition:transform .45s var(--spring)}
+.seg.is-phone .thumb{transform:translateX(100%)}
+.field{position:relative;display:flex;align-items:center;height:58px;margin-top:12px;background:var(--card);border-radius:999px;padding:6px 6px 6px 22px;
+  box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .3s}
+.field:focus-within{box-shadow:0 10px 34px -12px rgba(138,92,255,.6),inset 0 0 0 1.5px var(--purple)}
+.field.bad{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.field input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:17px;height:100%}
+.field input::placeholder{color:#74747E}
+.go{display:flex;align-items:center;height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:#111113;font-weight:650;font-size:16px;cursor:pointer;transition:transform .3s var(--spring),opacity .3s}
+.go:active{transform:scale(.95)}
+.go[disabled]{opacity:.55;cursor:default}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.25);border-top-color:#111;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(1turn)}}
+.hp{position:absolute;left:-9999px;width:1px!important;height:1px!important;opacity:0}
+.fine{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
+.fine.err{color:var(--coral)}
+.fine.ok{color:var(--green);font-weight:600}
+.done{text-align:center}
+.done .pos{font:800 64px/1 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--green)}
+.done .pos small{font-size:.7em;color:var(--ink)}
+.done p{margin-top:8px;color:var(--ink);font-weight:600}
+.done p+p{margin-top:2px;color:var(--muted);font-weight:400;font-size:14px}
+.pop{animation:pop .7s var(--spring)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.share{align-self:center;margin-top:16px;height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--soft);font-weight:600;font-size:15px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;transition:background .3s,transform .3s var(--spring)}
+.share:hover{background:rgba(255,255,255,.12)}.share:active{transform:scale(.96)}
+.share svg{width:18px;height:18px}
+
+.cue{margin-top:34px;width:26px;height:42px;border-radius:999px;border:2px solid #3A3A42;position:relative}
+.cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#6A6A74;animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(-4px)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* ── Story (sticky phone) ── */
+.story{position:relative;height:360vh}
+.sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;padding:76px 20px 84px;gap:14px}
+.caps{position:relative;width:100%;height:clamp(86px,15svh,150px);text-align:center}
+.caps h2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 clamp(28px,7vw,64px)/1.06 var(--head);letter-spacing:-.03em;
+  opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .7s var(--ease),transform .8s var(--ease),filter .7s var(--ease)}
+.caps h2.on{opacity:1;transform:none;filter:none}
+.caps h2.out{transform:translateY(-26px)}
+.caps em{font-style:normal;color:var(--green)}
+.caps i{font-style:normal;color:var(--coral)}
+.caps u{text-decoration:none;color:var(--lilac)}
+
+.phone{--h:clamp(300px,calc(85svh - 200px),640px);height:var(--h);aspect-ratio:9/19.5;border-radius:calc(var(--h)*.075);background:#1D1D22;padding:calc(var(--h)*.014);
+  box-shadow:0 50px 110px -40px rgba(138,92,255,.55),0 0 0 1px rgba(255,255,255,.12);container-type:inline-size;
+  transform:perspective(1400px) rotateX(var(--tilt,0deg)) scale(var(--ps,1));transition:transform .2s linear}
+.screen{position:relative;width:100%;height:100%;border-radius:calc(var(--h)*.062);overflow:hidden;background:var(--bg);isolation:isolate}
+.sbar{position:absolute;z-index:9;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:3cqw 7cqw 0;font:600 4cqw/1 var(--body);color:#fff;pointer-events:none}
+.sbar svg{height:3.4cqw;width:auto}
+.notch{position:absolute;z-index:10;top:2.4cqw;left:50%;width:26cqw;height:6.6cqw;margin-left:-13cqw;border-radius:999px;background:#000}
+
+.feed{position:absolute;inset:0;background:#000;transition:filter .8s var(--ease),transform .8s var(--ease)}
+.s1 .feed,.s2 .feed{filter:blur(8px) brightness(.6);transform:scale(1.06)}
+.track{height:300%;transition:transform .55s var(--ease)}
+.reel{position:relative;height:33.3334%;overflow:hidden;background:#1a1a1c}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
+.ui{position:absolute;z-index:1;right:3cqw;bottom:22cqw;display:flex;flex-direction:column;gap:4.4cqw;align-items:center;color:#fff;font:600 3cqw/1 var(--body);text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.ui span{display:flex;flex-direction:column;align-items:center;gap:1.2cqw}
+.ui svg{width:8cqw;height:8cqw}
+.cap{position:absolute;z-index:1;left:4.5cqw;bottom:10cqw;right:20cqw;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.cap b{display:block;font:700 4cqw/1.2 var(--body);margin-bottom:1.4cqw}
+.cap span{display:block;font:400 3.6cqw/1.35 var(--body)}
+/* the "bait": an abstract blurred clip, never a real picture */
+.bait{background:#2A1420}
+.bait .blob{position:absolute;inset:-10%;filter:blur(9cqw);
+  background:radial-gradient(40% 26% at 30% 28%,#E2476B,transparent),radial-gradient(46% 30% at 74% 52%,#7B3BD8,transparent),radial-gradient(44% 26% at 34% 80%,#FF8A4C,transparent),#4A1D3A;
+  animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translate(6%,-4%) scale(1.12)}}
+.bait .eye{position:absolute;left:50%;top:44%;width:22cqw;height:22cqw;margin:-11cqw;color:rgba(255,255,255,.9)}
+.frame{position:absolute;inset:0;z-index:3;border-radius:inherit;box-shadow:inset 0 0 0 1.4cqw var(--coral),inset 0 0 16cqw rgba(255,107,107,.45);opacity:0;transition:opacity .35s}
+.scanl{position:absolute;z-index:3;left:0;right:0;top:0;height:22cqw;opacity:0;background:linear-gradient(transparent,rgba(138,92,255,.4));border-bottom:.8cqw solid var(--lilac)}
+.hot .frame{opacity:1}
+.hot .scanl{animation:scan 1.1s linear 1}
+@keyframes scan{0%{opacity:1;transform:translateY(-100%)}100%{opacity:1;transform:translateY(200cqw)}}
+.watch{position:absolute;z-index:4;top:13cqw;left:50%;display:flex;align-items:center;gap:1.8cqw;height:8.4cqw;padding:0 3.6cqw;border-radius:999px;background:rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 3.6cqw/1 var(--body);white-space:nowrap;transform:translateX(-50%);transition:opacity .4s}
+.watch i{width:2cqw;height:2cqw;border-radius:50%;background:var(--green)}
+.hot .watch,.s1 .watch,.s2 .watch{opacity:0}
+.next{position:absolute;z-index:4;left:50%;bottom:32cqw;height:13cqw;padding:0 7cqw;border:0;border-radius:999px;background:var(--coral);color:#fff;font:700 4.8cqw/1 var(--body);
+  font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transform:translate(-50%,60%) scale(.8);opacity:0;pointer-events:none;transition:transform .5s var(--spring),opacity .3s}
+.hot .next{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.s1 .next,.s2 .next,.s1 .frame,.s2 .frame{opacity:0;pointer-events:none}
+
+/* break screen */
+.brk{position:absolute;inset:-1px;z-index:5;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:12cqw 8cqw;text-align:center;
+  transform:translateY(105%);transition:transform .9s var(--spring),opacity .6s var(--ease)}
+.s1 .brk{transform:none}
+.s2 .brk{transform:translateY(-8%) scale(.94);opacity:0}
+.brk .who{position:relative;width:84cqw;height:74cqw}
+.brk .who .guard{inset:0}
+.brk b{font:800 9cqw/1 var(--head)}
+.brk .clock{font:800 19cqw/1 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.brk span{font-size:4.2cqw;color:var(--muted)}
+
+/* home screen */
+.home{position:absolute;inset:-1px;z-index:6;padding:13cqw 5cqw 5cqw;display:flex;flex-direction:column;background:var(--bg);opacity:0;transform:scale(1.05);pointer-events:none;transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.s2 .home{opacity:1;transform:none}
+.htop{display:flex;align-items:center}
+.htop .t{flex:1;font:800 6.6cqw/1 var(--head);letter-spacing:-.02em}
+.pill{display:flex;align-items:center;gap:1.4cqw;height:8.4cqw;padding:0 2.8cqw;border-radius:999px;background:var(--card);font:700 3.8cqw/1 var(--body)}
+.pill svg{width:4.4cqw;height:4.4cqw}
+.hscene{position:relative;margin:3cqw -5cqw 0;height:92cqw;overflow:hidden;background:linear-gradient(180deg,var(--bg) 0%,#12281D 60%,#17402B 100%)}
+.hscene .guard{inset:4% 8% 5%}
+.score{text-align:center;margin-top:4cqw;font:800 26cqw/1 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.score small{font-size:9cqw;margin-left:1cqw}
+.bar{height:4cqw;margin:4cqw 3cqw 0;border-radius:999px;background:var(--card);padding:.7cqw}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--green);transition:width 1.4s var(--ease) .2s}
+.s2 .bar i{width:100%}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;margin-top:7cqw}
+.tile{background:var(--card);border-radius:5cqw;padding:5cqw 1cqw;text-align:center}
+.tile i{display:grid;place-items:center;width:11cqw;height:11cqw;margin:0 auto 3cqw;border-radius:3cqw;color:#fff;background:var(--purple)}
+.tile:nth-child(2) i{background:var(--green)}.tile:nth-child(3) i{background:#FF5A4E}
+.tile i svg{width:6cqw;height:6cqw}
+.tile b{display:block;font:800 6cqw/1.1 var(--head)}
+.tile span{display:block;margin-top:1cqw;font-size:3.4cqw;line-height:1.3;color:var(--muted)}
+.dots{display:flex;gap:8px}
+.dots i{width:6px;height:6px;border-radius:999px;background:#3A3A42;transition:width .5s var(--ease),background .5s}
+.dots i.on{width:22px;background:var(--ink)}
+
+/* ── Final ── */
+.final{position:relative;min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px 40px}
+.mini{position:relative;width:130px;height:130px;margin-bottom:14px;cursor:pointer}
+.mini .guard{inset:0}
+.priv{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--card);font-size:14px;color:var(--ink2)}
+.priv svg{flex:none;width:16px;height:16px;color:var(--green)}
+.final h2{margin-top:22px;font:800 clamp(42px,11vw,104px)/1 var(--head);letter-spacing:-.04em}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;padding:26px 20px calc(30px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
+footer a:hover,footer summary:hover{color:var(--ink)}
+footer details{flex-basis:100%;max-width:520px;text-align:center}
+footer summary{cursor:pointer;list-style:none}
+footer summary::-webkit-details-marker{display:none}
+footer details p{margin-top:8px}
+footer details a{text-decoration:underline}
+footer .adm{flex-basis:100%;text-align:center;padding:6px;font-size:11px;opacity:.45}
+
+.float{position:fixed;z-index:40;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;
+  background:var(--ink);color:#111113;font-weight:650;white-space:nowrap;box-shadow:0 16px 34px -14px #000;transform:translate(-50%,160%);visibility:hidden;transition:transform .6s var(--spring),visibility .6s}
+.float.show{transform:translate(-50%,0);visibility:visible}
+.float svg{width:18px;height:18px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none}
+
+/* Short screens: keep the sign-up field above the fold. */
+@media (max-height:760px){.hero{padding-top:72px}.world{width:min(50vw,25svh)}.eyebrow{margin-top:18px}.join{margin-top:20px}.cue{display:none}}
+@media (max-height:600px){.world{width:min(44vw,20svh)}h1{margin-top:10px}.sub{margin-top:10px}}
+@media (min-width:900px){
+  .sticky{grid-template-columns:1fr auto;grid-template-rows:1fr auto;column-gap:7vw;padding:90px 8vw 30px}
+  .caps{grid-row:1;height:auto;align-self:stretch;text-align:left}
+  .caps h2{justify-content:flex-start;font-size:clamp(40px,4.6vw,74px)}
+  .phone{--h:min(76svh,680px);grid-row:1}
+  .dots{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .world,.fade,h1 .w>span,.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="ScrollFilter">
+    <svg viewBox="0 0 26 26" aria-hidden="true" fill="currentColor"><circle cx="13" cy="13" r="10.9" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="7.4" y="8.6" width="11.2" height="2.2" rx="1.1"/><rect x="9.2" y="12" width="7.6" height="2.2" rx="1.1"/><rect x="11" y="15.4" width="4" height="2.2" rx="1.1"/></svg>
+    ScrollFilter
+  </a>
+  <a class="lang" id="lang" href="?lang=pl" hreflang="pl">PL</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="world" id="world" role="img">
+      <div class="cloud c1"></div><div class="cloud c2"></div>
+      <svg class="hills" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C90 20 170 30 230 62 C290 40 350 38 400 60 V170 H0Z" fill="#1C4A32"/><path d="M0 110 C110 60 260 64 400 104 V170 H0Z" fill="#22613F"/><g stroke="#2F9A62" stroke-width="4" stroke-linecap="round" fill="none"><path d="M60 128l-4-12M66 128l2-14M72 128l6-10M318 132l-4-12M324 132l2-14M330 132l6-10"/></g></svg>
+      <div class="guard" id="heroGuard"></div>
+    </div>
+    <p class="eyebrow fade" style="transition-delay:.25s"><i></i><span data-t="soon"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg></p>
+    <h1 id="h1"></h1>
+    <p class="sub fade" style="transition-delay:.55s" data-t="sub"></p>
+    <p class="count fade" id="count" hidden></p>
+    <div class="join fade" style="transition-delay:.7s" id="join1"></div>
+    <div class="cue fade" style="transition-delay:1.1s" aria-hidden="true"></div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="sticky">
+      <div class="caps" id="caps"><h2 data-t="c0"></h2><h2 data-t="c1"></h2><h2 data-t="c2"></h2></div>
+      <div class="phone" id="phone" aria-hidden="true">
+        <div class="screen" id="screen">
+          <div class="notch"></div>
+          <div class="sbar"><span>9:41</span><svg viewBox="0 0 64 22"><g fill="currentColor"><rect y="13" width="4" height="7" rx="1"/><rect x="6" y="9" width="4" height="11" rx="1"/><rect x="12" y="5" width="4" height="15" rx="1"/><rect x="40" y="4" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="42.5" y="6.5" width="13" height="9" rx="2"/><rect x="61" y="8.5" width="2" height="5" rx="1"/></g></svg></div>
+
+          <div class="feed" id="feed">
+            <div class="track" id="track"></div>
+            <div class="scanl"></div><div class="frame"></div>
+            <div class="watch"><i></i><span data-t="watch"></span></div>
+            <button class="next" id="next" type="button" tabindex="-1"><span data-t="next"></span> · <span id="sec">7</span></button>
+          </div>
+
+          <div class="brk">
+            <div class="who"><div class="guard" id="brkGuard"></div></div>
+            <b data-t="brk"></b><div class="clock" id="clock">5:00</div><span data-t="brkSub"></span>
+          </div>
+
+          <div class="home">
+            <div class="htop"><span class="t">ScrollFilter</span><span class="pill"><svg viewBox="0 0 24 24"><path fill="#FF8A00" d="M12 2c.6 3.2-1.4 5-3.2 6.9C7 10.8 6 12.6 6 14.8 6 18.8 8.7 22 12 22s6-3.2 6-7.2c0-2.9-1.5-5.2-3-7 .1 1.6-.4 2.9-1.6 3.6C13.9 8 13.6 4.6 12 2z"/></svg>7</span></div>
+            <div class="hscene">
+              <svg class="hills" viewBox="0 0 400 170" preserveAspectRatio="none"><path d="M0 70 C90 20 170 30 230 62 C290 40 350 38 400 60 V170 H0Z" fill="#1C4A32"/><path d="M0 110 C110 60 260 64 400 104 V170 H0Z" fill="#22613F"/></svg>
+              <div class="guard" id="homeGuard"></div>
+            </div>
+            <div class="score"><span id="score">0</span><small>%</small></div>
+            <div class="bar"><i></i></div>
+            <div class="tiles">
+              <div class="tile"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a1 1 0 01.8 1.6L15 13v5.5a1 1 0 01-.5.9l-4 2.3A1 1 0 019 20.8V13L3.2 5.6A1 1 0 014 4z"/></svg></i><b>8</b><span data-t="t1"></span></div>
+              <div class="tile"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 10h4v11H2zM22 11a2 2 0 00-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.5-1.1L13.200 2 6.600 8.600C6.200 9 6 9.500 6 10v9a2 2 0 002 2h9c.8 0 1.500-.5 1.800-1.200l3-7c.1-.3.2-.5.2-.8z"/></svg></i><b>8</b><span data-t="t2"></span></div>
+              <div class="tile"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v2h-1v3.6c0 1.4-.7 2.6-1.900 3.4L13.500 12l1.600 1c1.200.8 1.900 2 1.900 3.400V20h1v2H6v-2h1v-3.600c0-1.400.7-2.600 1.900-3.400l1.600-1-1.600-1C7.700 10.200 7 9 7 7.600V4H6z"/></svg></i><b>0</b><span data-t="t3"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="final" id="final">
+    <div class="mini rv" id="mini"><div class="guard" id="miniGuard"></div></div>
+    <p class="priv rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 9V7A5 5 0 007 7v2a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2v-8a2 2 0 00-2-2zM9 7a3 3 0 016 0v2H9z"/></svg><span data-t="priv"></span></p>
+    <h2 class="rv" data-t="final"></h2>
+    <div class="join rv" id="join2"></div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 ScrollFilter</span>
+  <a href="https://ericsonart.github.io/focusguard-link/scrollfilter/privacy.html" data-t="privacy"></a>
+  <a href="https://scrollfee.com">ScrollFee</a>
+  <details><summary data-t="dataT"></summary><p data-t="dataP"></p></details>
+  <a class="adm" href="panel/" rel="nofollow" data-t="login"></a>
+</footer>
+
+<a class="float" id="float" href="#final"><span data-t="float"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg></a>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="guard.js"></script>
+<script>
+(function () {
+"use strict";
+var API = "https://pnfkhselzunpogusteyn.supabase.co/functions/v1/scrollfilter-join";   // Supabase edge function, no key needed
+var SHOW_COUNT_FROM = 10;   // the "N people on the waitlist" line stays hidden until this many sign-ups
+
+/* ── Language: Polish for visitors in Poland, English for everyone else ── */
+var q = new URLSearchParams(location.search);
+var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+var inPoland = tz === "Europe/Warsaw", pick = q.get("lang");
+try { if (pick) localStorage.setItem("sfl_lang", pick); else pick = localStorage.getItem("sfl_lang"); } catch (e) {}
+var PL = pick === "pl" || pick === "en" ? pick === "pl" : inPoland || /^pl\b/i.test(navigator.language || "");
+var T = PL ? {
+  soon: "Wkrótce w Google Play", h1: "Przewiń dalej.\nOmiń przynętę.",
+  sub: "AI na Twoim telefonie wyłapuje treści dla dorosłych w Rolkach, TikToku i Shorts. Masz 7 sekund, żeby przewinąć.",
+  cnt: "osób na liście oczekujących", email: "E-mail", phone: "Telefon", float: "Zapisz się",
+  phEmail: "twoj@email.pl", phPhone: "+48 600 000 000", go: "Dołącz", add: "Dodaj", fine: "Za darmo. Napiszemy tylko w dniu startu.",
+  badEmail: "Wpisz poprawny e-mail.", badPhone: "Wpisz numer z kierunkowym, np. +48 600 000 000.", fail: "Nie udało się zapisać. Spróbuj jeszcze raz.",
+  busy: "Za dużo zapisów z tej sieci. Spróbuj za 10 minut.",
+  in1: "Jesteś na liście.", in2: "Napiszemy, gdy ScrollFilter wystartuje.", in3: "Już jesteś na liście.",
+  addEmail: "Dodaj też e-mail (opcjonalnie)", addPhone: "Dodaj też numer (opcjonalnie)", added: "Dodane. Dzięki!", taken: "Ten kontakt już jest na liście.",
+  c0: "AI zauważa<br><u>przynętę.</u>", c1: "Patrzysz dalej?<br><i>Aplikacja ma przerwę.</i>", c2: "Albo przewijasz.<br><em>Strażnik się cieszy.</em>",
+  watch: "Filtr działa", next: "Przewiń dalej", brk: "Przerwa", brkSub: "Krótka przerwa od scrollowania",
+  t1: "Zatrzymane", t2: "Przewinięte", t3: "Przerwy",
+  priv: "Twój ekran nigdy nie opuszcza telefonu.", final: "Bądź pierwszy.", privacy: "Prywatność", login: "Zaloguj się",
+  share: "Wyślij znajomemu", shareText: "ScrollFilter: filtr AI na Twój feed. Zapisz się:", dataT: "Dane z listy",
+  dataP: "E-mail i numer zapisujemy tylko po to, żeby dać znać o starcie ScrollFilter. Dane leżą w UE (Supabase, Frankfurt). Odpisz „STOP” na naszą wiadomość albo <a href=\"https://github.com/EricsonArt/focusguard-link/issues/new\">napisz do nas</a>, a usuniemy je.",
+  world: "Strażnik ScrollFilter się cieszy. Dotknij, żeby podskoczył.", story: "Jak działa ScrollFilter"
+} : {
+  soon: "Coming soon to Google Play", h1: "Scroll on.\nSkip the bait.",
+  sub: "AI on your phone spots adult clips in Reels, TikTok and Shorts. You get 7 seconds to scroll on.",
+  cnt: "people on the waitlist", email: "Email", phone: "Phone", float: "Join the waitlist",
+  phEmail: "you@email.com", phPhone: "+1 555 000 0000", go: "Join", add: "Add", fine: "Free. We only message you on launch day.",
+  badEmail: "Enter a valid email.", badPhone: "Add your country code, e.g. +1 555 000 0000.", fail: "Couldn't save that. Try again.",
+  busy: "Too many sign-ups from this network. Try again in 10 minutes.",
+  in1: "You're on the list.", in2: "We'll message you when ScrollFilter launches.", in3: "You're already on the list.",
+  addEmail: "Add your email too (optional)", addPhone: "Add your number too (optional)", added: "Added. Thanks!", taken: "That one is already on the list.",
+  c0: "AI spots<br><u>the bait.</u>", c1: "Keep watching?<br><i>The app takes a break.</i>", c2: "Or you scroll on.<br><em>Your Guard cheers.</em>",
+  watch: "Filter on", next: "Scroll on", brk: "Break", brkSub: "A short break from scrolling",
+  t1: "Stopped", t2: "Scrolled on", t3: "Breaks",
+  priv: "Your screen never leaves your phone.", final: "Get in first.", privacy: "Privacy", login: "Log in",
+  share: "Send to a friend", shareText: "ScrollFilter: an AI filter for your feed. Get in line:", dataT: "Waitlist data",
+  dataP: "We keep your email and number only to tell you when ScrollFilter launches. Stored in the EU (Supabase, Frankfurt). Reply STOP to our message or <a href=\"https://github.com/EricsonArt/focusguard-link/issues/new\">contact us</a> and we delete it.",
+  world: "The ScrollFilter Guard is cheering. Tap to make it jump.", story: "How ScrollFilter works"
+};
+document.documentElement.lang = PL ? "pl" : "en";
+var $ = function (id) { return document.getElementById(id); };
+document.querySelectorAll("[data-t]").forEach(function (el) {
+  var v = T[el.getAttribute("data-t")];
+  el.innerHTML = el.parentNode.id === "caps" ? "<span>" + v + "</span>" : v;   // all strings are ours
+});
+(function () {
+  var other = PL ? "en" : "pl", lq = new URLSearchParams(location.search), a = $("lang");
+  lq.set("lang", other);
+  a.href = "?" + lq; a.hreflang = other; a.textContent = other.toUpperCase(); a.setAttribute("aria-label", PL ? "English" : "Polski");
+  var n = 0;
+  $("h1").innerHTML = T.h1.split("\n").map(function (l) {
+    return l.split(" ").map(function (w) { return '<span class="w"><span style="transition-delay:' + (0.32 + 0.07 * n++).toFixed(2) + 's">' + w + "</span></span>"; }).join(" ");
+  }).join("<br>");
+})();
+$("world").setAttribute("aria-label", T.world);
+$("story").setAttribute("aria-label", T.story);
+var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ── Guards ── */
+function mount(id, h, stars) {
+  var el = $(id);
+  return Guard.mount(el, { h: h, stars: stars, aspect: el.clientHeight ? el.clientWidth / el.clientHeight : 1 });
+}
+var heroG = mount("heroGuard", 1, 2), brkG = null, homeG = null, miniG = null;
+$("world").addEventListener("click", function () { heroG.jump(); heroG.scan(); });
+
+/* ── Feed in the phone: two real clips (Mixkit free licence), then the abstract "bait" ── */
+var heart = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.500-4.600-9.600-9.300C.9 8.200 3 4.500 6.600 4.500c2.100 0 3.800 1.200 5.400 3 1.600-1.800 3.300-3 5.400-3 3.600 0 5.700 3.700 4.200 7.200C19.500 16.400 12 21 12 21z"/></svg>';
+var bubble = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.500 3 2 6.900 2 11.700c0 2.500 1.200 4.700 3.200 6.300L4.500 21l3.800-1.800c1.200.4 2.400.6 3.700.6 5.500 0 10-3.900 10-8.700S17.500 3 12 3z"/></svg>';
+var eyeOff = '<svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M9.900 4.700A9.700 9.700 0 0112 4.500c5 0 8.600 4 10 7.500a13 13 0 01-2.700 4M6.500 6.600A13.300 13.300 0 002 12c1.400 3.500 5 7.500 10 7.500a9.800 9.800 0 005-1.400M9.900 9.900a3 3 0 004.200 4.200M3 3l18 18"/></svg>';
+function side(a, b) { return '<div class="ui"><span>' + heart + a + "</span><span>" + bubble + b + "</span></div>"; }
+function capt(a, b) { return '<div class="cap"><b>' + a + "</b><span>" + b + "</span></div>"; }
+function clip(f) { return '<video muted playsinline loop preload="none" poster="v/' + f + '.jpg" data-src="v/' + f + '.mp4"></video>'; }
+$("track").innerHTML =
+  '<div class="reel">' + clip("r2") + side("1.8M", "9.6K") + capt("@good.boy.club", "he knows exactly what he did 🐶") + "</div>" +
+  '<div class="reel">' + clip("r3") + side("3.1M", "22K") + capt("@5min.dinners", "the parmesan part 🤌") + "</div>" +
+  '<div class="reel bait"><div class="blob"></div>' + eyeOff + side("5.2M", "61K") + capt("@••••••••", "•••••• 🔥") + "</div>";
+var vids = document.querySelectorAll("#track video"), feed = $("feed"), reel = -1, near = false, step = -1;
+function play() {
+  vids.forEach(function (v, i) {
+    if (i === reel && near && step === 0 && !reduce) {
+      if (!v.src) v.src = v.getAttribute("data-src");
+      v.muted = true;
+      var p = v.play(); if (p) p.catch(function () {});
+    } else if (!v.paused) v.pause();
+  });
+}
+// First third of the story: dog, dinner, then the bait, whose 7 seconds run out as the visitor keeps scrolling.
+function setFeed(p) {
+  var i = p < 0.07 ? 0 : p < 0.14 ? 1 : 2;
+  if (i !== reel) { reel = i; $("track").style.transform = "translateY(" + -100 / 3 * i + "%)"; feed.classList.toggle("hot", i === 2); play(); }
+  $("sec").textContent = Math.max(1, Math.min(7, 7 - Math.floor((p - 0.15) / 0.19 * 7)));
+}
+new IntersectionObserver(function (es) { near = es[0].isIntersecting; play(); }, { rootMargin: "300px 0px" }).observe($("story"));
+
+/* ── Scroll: top bar, story steps, phone tilt ── */
+var story = $("story"), phone = $("phone"), caps = $("caps").children, dots = $("dots").children, ticking = false, clockT = 0;
+function setStep(s) {
+  if (s === step) return;
+  step = s;
+  $("screen").className = "screen s" + s;
+  play();
+  for (var i = 0; i < 3; i++) {
+    caps[i].classList.toggle("on", i === s); caps[i].classList.toggle("out", i < s);
+    dots[i].classList.toggle("on", i === s);
+  }
+  clearInterval(clockT);
+  if (brkG) { brkG.destroy(); brkG = null; }
+  if (homeG) { homeG.destroy(); homeG = null; }
+  if (s === 1) {
+    brkG = mount("brkGuard", 0.1, 0);
+    var left = 300;
+    $("clock").textContent = "5:00";
+    clockT = setInterval(function () { left = Math.max(0, left - 1); $("clock").textContent = Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2); }, 1000);
+  }
+  if (s === 2) {
+    homeG = mount("homeGuard", 1, 2);
+    var t0 = performance.now();
+    (function f(now) {
+      var k = reduce ? 1 : Math.min(1, Math.max(0, now - t0) / 1300);
+      $("score").textContent = Math.round(100 * (1 - Math.pow(1 - k, 3)));
+      if (k < 1 && step === 2) requestAnimationFrame(f);
+    })(t0);
+  }
+}
+function onScroll() {
+  ticking = false;
+  $("nav").classList.toggle("scrolled", scrollY > 8);
+  var r = story.getBoundingClientRect(), range = r.height - innerHeight, p = Math.min(1, Math.max(0, -r.top / range));
+  setStep(p < 0.34 ? 0 : p < 0.67 ? 1 : 2);
+  setFeed(p);
+  var enter = Math.min(1, Math.max(0, 1 - r.top / innerHeight)), leave = Math.min(1, Math.max(0, (-r.top - range) / innerHeight));
+  phone.style.setProperty("--tilt", ((1 - enter) * 18 - leave * 10).toFixed(2) + "deg");
+  phone.style.setProperty("--ps", (0.9 + 0.1 * enter - 0.06 * leave).toFixed(3));
+}
+addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener("resize", onScroll);
+// Tapping "Scroll on" in the phone skips the break and goes straight to the happy ending.
+$("next").addEventListener("click", function () {
+  scrollTo({ top: story.getBoundingClientRect().top + scrollY + (story.offsetHeight - innerHeight) * 0.82, behavior: reduce ? "auto" : "smooth" });
+});
+
+/* ── Sign-up ── */
+var src = "direct";
+try { src = (q.get("ref") || q.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct")).slice(0, 60); } catch (e) {}
+var saved = null;
+try { saved = JSON.parse(localStorage.getItem("sfl_wl") || "null"); } catch (e) {}
+function store() { try { localStorage.setItem("sfl_wl", JSON.stringify(saved)); } catch (e) {} }
+var shareIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>';
+var joins = [$("join1"), $("join2")];
+
+function setKind(input, kind) {
+  var ph = kind === "phone";
+  input.type = ph ? "tel" : "email"; input.inputMode = input.type; input.autocomplete = input.type;
+  input.placeholder = ph ? T.phPhone : T.phEmail; input.setAttribute("aria-label", ph ? T.phone : T.email);
+}
+function formHTML(label) {
+  return '<form class="field" novalidate><input name="c" maxlength="120" required><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="go" type="submit">' + label + "</button></form>";
+}
+// One form for both uses: the sign-up itself and the optional second contact.
+function wireForm(form, note, label, getKind, send) {
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (form.website.value) return;   // bots fill hidden fields
+    var kind = getKind(), v = clean(form.c.value, kind), go = form.querySelector(".go");
+    function err(m) { note.textContent = m; note.classList.add("err"); note.setAttribute("role", "alert"); }
+    var bad = kind === "email" ? T.badEmail : T.badPhone;
+    if (!v) { form.classList.remove("bad"); void form.offsetWidth; form.classList.add("bad"); err(bad); return; }
+    go.disabled = true; go.innerHTML = '<span class="spin"></span>';
+    send(v, kind).catch(function (x) {
+      go.disabled = false; go.textContent = label;
+      err({ busy: T.busy, bad: bad, taken: T.taken }[x && x.message] || T.fail);
+    });
+  });
+}
+function render() {
+  joins.forEach(function (box) {
+    if (saved) { renderDone(box, false, ""); return; }
+    box.innerHTML = '<div class="seg" role="group"><span class="thumb"></span><button type="button" data-k="email" aria-pressed="true">' + T.email + '</button><button type="button" data-k="phone" aria-pressed="false">' + T.phone + "</button></div>" +
+      formHTML(T.go) + '<p class="fine">' + T.fine + "</p>";
+    var seg = box.querySelector(".seg"), form = box.querySelector("form"), note = box.querySelector(".fine"), kind = "email";
+    setKind(form.c, kind);
+    seg.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || b.getAttribute("data-k") === kind) return;
+      kind = b.getAttribute("data-k");
+      seg.classList.toggle("is-phone", kind === "phone");
+      seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      form.c.value = ""; setKind(form.c, kind); note.textContent = T.fine; note.classList.remove("err"); form.c.focus();
+    });
+    wireForm(form, note, T.go, function () { return kind; }, function (v, k) {
+      return post({ contact: v, kind: k, lang: PL ? "pl" : "en", src: src }).then(function (d) {
+        if (!d.pos) throw new Error("fail");
+        saved = { pos: d.pos, kind: k, token: d.token || null, added: false };
+        store();
+        joins.forEach(function (b) { renderDone(b, d.again, "", true); });
+        syncFloat(); celebrate(); loadCount();
+      });
+    });
+  });
+}
+function renderDone(box, again, msg, pop) {
+  var ask = saved.token && !saved.added ? (saved.kind === "email" ? "phone" : "email") : "";
+  box.innerHTML = '<div class="done' + (pop ? " pop" : "") + '" role="status"><div class="pos"><small>#</small>' + Number(saved.pos) + "</div><p>" + (again ? T.in3 : T.in1) + "</p><p>" + T.in2 + "</p></div>" +
+    (ask ? '<p class="fine">' + (ask === "phone" ? T.addPhone : T.addEmail) + "</p>" + formHTML(T.add) : "") +
+    (msg ? '<p class="fine ok" role="status">' + msg + "</p>" : "") +
+    (navigator.share ? '<button class="share" type="button">' + shareIcon + T.share + "</button>" : "");
+  var sh = box.querySelector(".share");
+  if (sh) sh.addEventListener("click", function () {
+    navigator.share({ title: "ScrollFilter", text: T.shareText, url: location.origin + location.pathname + "?ref=share" }).catch(function () {});
+  });
+  if (!ask) return;
+  var form = box.querySelector("form");
+  setKind(form.c, ask);
+  wireForm(form, box.querySelector(".fine"), T.add, function () { return ask; }, function (v, k) {
+    return post({ action: "add", token: saved.token, contact: v, kind: k }).then(function () {
+      saved.added = true; store();
+      joins.forEach(function (b) { renderDone(b, again, T.added); });
+    });
+  });
+}
+// Returns the cleaned contact, or "" when it is not a valid email / phone.
+function clean(v, kind) {
+  v = v.trim();
+  if (kind === "email") { v = v.toLowerCase(); return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v) && v.length <= 120 ? v : ""; }
+  var intl = /^(\+|00)/.test(v), d = v.replace(/\D/g, "").replace(/^00/, "");
+  if (!intl && (PL || inPoland) && d.length === 9) { d = "48" + d; intl = true; }   // a bare 9-digit number from Poland gets +48
+  return intl && d.length >= 8 && d.length <= 15 ? "+" + d : "";
+}
+// text/plain keeps this a simple request (no extra CORS round trip); the function reads JSON anyway.
+function post(body) {
+  return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) }).then(function (res) {
+    return res.json().catch(function () { return {}; }).then(function (d) {
+      if (!res.ok) throw new Error(d.error || "fail");
+      return d;
+    });
+  });
+}
+function loadCount() {
+  post({ action: "count" }).then(function (d) {
+    if (!(d.count >= SHOW_COUNT_FROM)) return;
+    $("count").innerHTML = "<b>" + Number(d.count).toLocaleString(PL ? "pl-PL" : "en-US") + "</b> " + T.cnt;
+    $("count").hidden = false;
+  }).catch(function () {});
+}
+
+/* ── Celebration ── */
+function celebrate() {
+  [heroG, miniG, homeG].forEach(function (g) { if (g) { g.setMood(1); g.jump(); } });
+  if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+  if (reduce) return;
+  var c = $("confetti"), x = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr; x.scale(dpr, dpr);
+  var cols = ["#8A5CFF", "#AD92FF", "#2EC26F", "#F5B82E", "#FF6B6B"], P = [], t0 = performance.now();
+  for (var i = 0; i < 110; i++) P.push({ x: W / 2 + (Math.random() - 0.5) * 120, y: H * 0.55, vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 16 - 6,
+    r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, c: cols[i % cols.length] });
+  (function f(now) {
+    var k = Math.max(0, now - t0) / 2200;
+    x.clearRect(0, 0, W, H);
+    if (k >= 1) return;
+    P.forEach(function (p) {
+      p.vy += 0.45; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.globalAlpha = 1 - k; x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c;
+      x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); x.restore();
+    });
+    requestAnimationFrame(f);
+  })(t0);
+}
+
+/* ── Reveal on scroll + floating button (shows when no sign-up form is on screen) ── */
+var io = new IntersectionObserver(function (es) {
+  es.forEach(function (e) {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in"); io.unobserve(e.target);
+    if (e.target.id === "mini") { miniG = mount("miniGuard", 1, 0); $("mini").addEventListener("click", function () { miniG.jump(); }); }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll(".rv").forEach(function (el, i) { el.style.transitionDelay = i * 0.08 + "s"; io.observe(el); });
+var seen = { join1: true, final: false };
+function syncFloat() { $("float").classList.toggle("show", !saved && !seen.join1 && !seen.final); }
+var fo = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; }); syncFloat(); });
+fo.observe($("join1")); fo.observe($("final"));
+
+render(); onScroll(); loadCount();
+requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add("ready"); }); });
+})();
+</script>
+</body>
+</html>
