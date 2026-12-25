@@ -250,7 +250,7 @@ footer .adm{flex-basis:100%;text-align:center;padding:6px;font-size:11px;opacity
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="ScrollFilter">
+  <a class="brand" href="#top" aria-label="ScrollFilter" translate="no">
     <svg viewBox="0 0 26 26" aria-hidden="true" fill="currentColor"><circle cx="13" cy="13" r="10.9" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="7.4" y="8.6" width="11.2" height="2.2" rx="1.1"/><rect x="9.2" y="12" width="7.6" height="2.2" rx="1.1"/><rect x="11" y="15.4" width="4" height="2.2" rx="1.1"/></svg>
     ScrollFilter
   </a>
@@ -293,7 +293,7 @@ footer .adm{flex-basis:100%;text-align:center;padding:6px;font-size:11px;opacity
           </div>
 
           <div class="home">
-            <div class="htop"><span class="t">ScrollFilter</span><span class="pill"><svg viewBox="0 0 24 24"><path fill="#FF8A00" d="M12 2c.6 3.2-1.4 5-3.2 6.9C7 10.8 6 12.6 6 14.8 6 18.8 8.7 22 12 22s6-3.2 6-7.2c0-2.9-1.5-5.2-3-7 .1 1.6-.4 2.9-1.6 3.6C13.9 8 13.6 4.6 12 2z"/></svg>7</span></div>
+            <div class="htop"><span class="t" translate="no">ScrollFilter</span><span class="pill"><svg viewBox="0 0 24 24"><path fill="#FF8A00" d="M12 2c.6 3.2-1.4 5-3.2 6.9C7 10.8 6 12.6 6 14.8 6 18.8 8.7 22 12 22s6-3.2 6-7.2c0-2.9-1.5-5.2-3-7 .1 1.6-.4 2.9-1.6 3.6C13.9 8 13.6 4.6 12 2z"/></svg>7</span></div>
             <div class="hscene">
               <svg class="hills" viewBox="0 0 400 170" preserveAspectRatio="none"><path d="M0 70 C90 20 170 30 230 62 C290 40 350 38 400 60 V170 H0Z" fill="#1C4A32"/><path d="M0 110 C110 60 260 64 400 104 V170 H0Z" fill="#22613F"/></svg>
               <div class="guard" id="homeGuard"></div>
@@ -321,7 +321,7 @@ footer .adm{flex-basis:100%;text-align:center;padding:6px;font-size:11px;opacity
 </main>
 
 <footer>
-  <span>© 2026 ScrollFilter</span>
+  <span translate="no">© 2026 ScrollFilter</span>
   <a href="https://ericsonart.github.io/focusguard-link/scrollfilter/privacy.html" data-t="privacy"></a>
   <a href="https://scrollfee.com">ScrollFee</a>
   <details><summary data-t="dataT"></summary><p data-t="dataP"></p></details>
@@ -378,6 +378,8 @@ var T = PL ? {
   world: "The ScrollFilter Guard is cheering. Tap to make it jump.", story: "How ScrollFilter works"
 };
 document.documentElement.lang = PL ? "pl" : "en";
+// The page has its own Polish version, so Chrome must not machine-translate it for Polish visitors.
+if (/^pl\b/i.test(navigator.language || "")) document.documentElement.translate = false;
 var $ = function (id) { return document.getElementById(id); };
 document.querySelectorAll("[data-t]").forEach(function (el) {
   var v = T[el.getAttribute("data-t")];
